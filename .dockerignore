@@ -1,0 +1,5 @@
+.git
+*.key
+*.pem
+.env
+ansible-key*

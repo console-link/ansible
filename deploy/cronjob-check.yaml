@@ -12,31 +12,14 @@ spec:
       template:
         spec:
           restartPolicy: Never
-          initContainers:
-            - name: fetch
-              image: alpine/git
-              args: ["clone", "--depth=1", "--branch=main",
-                     "https://github.com/console-link/homelab-ansible.git", "/work"]
-              volumeMounts:
-                - { name: work, mountPath: /work }
           containers:
             - name: ansible
-              image: python:3.12-slim
-              workingDir: /work
-              command: ["/bin/sh", "-c"]
-              args:
-                - |
-                  apt-get update -qq && apt-get install -y -qq openssh-client >/dev/null
-                  pip install -q "ansible-core==2.18.*"
-                  ansible-galaxy collection install -r requirements.yml
-                  ansible-playbook playbooks/site.yml --check --diff
+              image: harbor.jtkaranja.co.ke/ansible/runner
+              args: ["playbooks/site.yml", "--check", "--diff"]
               env:
-                - { name: ANSIBLE_CONFIG, value: /work/ansible.cfg }
                 - { name: ANSIBLE_HOST_KEY_CHECKING, value: "False" }
               volumeMounts:
-                - { name: work, mountPath: /work }
                 - { name: ssh, mountPath: /root/.ssh, readOnly: true }
           volumes:
-            - { name: work, emptyDir: {} }
             - name: ssh
               secret: { secretName: ansible-ssh, defaultMode: 0400 }

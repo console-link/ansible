@@ -3,3 +3,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - cronjob-check.yaml
+images:
+  - name: harbor.jtkaranja.co.ke/ansible/runner
+    newTag: initial
