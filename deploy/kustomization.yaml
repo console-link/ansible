@@ -5,4 +5,4 @@ resources:
   - cronjob-check.yaml
 images:
   - name: harbor.jtkaranja.co.ke/ansible/runner
-    newTag: initial
+    newTag: e14738a4689c22a635c35fe3b553dae5a8b7c574
