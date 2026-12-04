@@ -1,0 +1,15 @@
+- name: Turn swap off now
+  ansible.builtin.command: swapoff -a
+  when: ansible_facts['swaptotal_mb'] | int > 0
+
+- name: Comment out swap entries in fstab (tabs or spaces)
+  ansible.builtin.replace:
+    path: /etc/fstab
+    regexp: '^([^#\n].*[ \t]swap[ \t].*)$'
+    replace: '# \1'
+
+- name: Load kernel modules
+  community.general.modprobe:
+    name: "{{ item }}"
+    persistent: present
+  loop: [overlay, br_netfilter]

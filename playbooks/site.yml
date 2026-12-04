@@ -1,0 +1,6 @@
+- name: Baseline for Kubernetes nodes
+  hosts: cluster
+  roles:
+    - k8s_node_prereqs
+    - no_sleep
+    - kubelet_after_tailscale
